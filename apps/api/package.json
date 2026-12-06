@@ -24,13 +24,13 @@
     "@ffa/auth": "workspace:*",
     "@ffa/db": "workspace:*",
     "@ffa/validators": "workspace:*",
-    "@trpc/server": "^11.22.1",
+    "@trpc/server": "^11.36.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261031.1",
-    "@types/node": "^26.6.6",
+    "@cloudflare/workers-types": "^5.20261202.1",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
-    "wrangler": "^4.156.0"
+    "wrangler": "^4.171.0"
   }
 }
