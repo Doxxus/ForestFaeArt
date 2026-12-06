@@ -60,7 +60,7 @@ Two layers, both in the dedicated Cloudflare account (which becomes the owner's 
 
 ## Dependency scanning
 
-- `pnpm audit --audit-level high` runs in CI and fails the build on a high or critical advisory. Dependabot opens weekly update pull requests (npm) and monthly ones (GitHub Actions).
+- `pnpm audit --audit-level high` runs in CI and fails the build on a high or critical advisory. Dependabot opens weekly update pull requests (npm) and monthly ones (GitHub Actions). When a tool deep in the tree has an advisory its parent hasn't fixed yet, pin the patched version under `overrides` in `pnpm-workspace.yaml` (done on 6 Dec for `cross-spawn` and `ws`, which only eslint, miniflare and Expo use). The moderate and low advisories left are in build tooling and don't fail CI.
 - The audit found one **high** advisory (a Vite development-server flaw, reached through vitest and vinext). It is fixed by pinning `vite` to 8.3.8 with a pnpm override and in the web app. The remaining ones (7 moderate or low) are all in development tooling that never ships to a Worker: the Expo command-line tool (`node-forge`, `glob`), drizzle-kit's old esbuild, ESLint's minimatch, and `fflate` inside vinext's image-generation helper, which the site doesn't call with untrusted input. They are reviewed with the weekly updates.
 
 ## Rate limiting and other existing protections (reviewed, unchanged)

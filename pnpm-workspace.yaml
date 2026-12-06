@@ -5,8 +5,12 @@ allowBuilds:
   esbuild: true
   workerd: true
 # Security fixes for the dev server, which vitest and vinext pull in with their own copies of vite (pnpm audit, ADR 016).
+# cross-spawn and ws are build and dev tooling only (eslint, miniflare, Expo). Each major line is pinned to its patched release.
 overrides:
   vite: 8.3.8
+  "cross-spawn@>=7.0.0 <7.1.1": 7.1.2
+  "ws@>=8.0.0 <8.23.0": 8.23.1
+  "ws@>=7.0.0 <7.5.14": 7.5.14
 minimumReleaseAgeExclude:
   - "@expo/cli@58.1.18"
   - "@expo/config@58.0.10"
