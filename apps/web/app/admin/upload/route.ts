@@ -1,5 +1,6 @@
 import { API_URL, SESSION_COOKIE } from "@/lib/config";
 import { assertSameOrigin } from "@/lib/session";
+import { uploadTarget } from "@/lib/upload";
 import { cookies } from "next/headers";
 
 const json = (body: unknown, status: number) =>
@@ -14,12 +15,8 @@ export async function POST(req: Request) {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return json({ error: "Please sign in again." }, 401);
 
-  const url = new URL(req.url);
-  const productId = url.searchParams.get("productId") ?? "";
-  const alt = url.searchParams.get("alt");
-  const target = new URL("/media/upload", API_URL);
-  target.searchParams.set("productId", productId);
-  if (alt) target.searchParams.set("alt", alt);
+  const target = uploadTarget(req.url, API_URL);
+  if (!target) return json({ error: "Missing item." }, 400);
 
   let upstream: Response;
   try {
