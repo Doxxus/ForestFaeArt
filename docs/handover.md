@@ -2,19 +2,19 @@
 
 How the gift is handed over on or before **25 December 2026** (HAND-0 to HAND-8). The [runbook](./runbook.md) has the commands. Tick things off as they are done. Nothing owner-facing is sent, and the owner is asked for nothing, until handover day (HAND-0).
 
-## Where things stand (12 Nov 2026)
+## Where things stand (23 Dec 2026)
 
 | | State |
 |---|---|
 | Production environment | Live at https://forestfae.ca and https://api.forestfae.ca, behind "Coming soon", `noindex`, `robots.txt` disallowing everything |
-| Production database | Migrated (0000 to 0007), **empty**: no sample data, no users, no products |
+| Production database | Migrated (0000 to 0007). No sample data. Holds the developer's administrator, and the real inventory imported 23 Dec |
 | Backups and monitoring | Built. Nightly backup and 15-minute check are scheduled on production |
 | Production secrets | `SESSION_SECRET`, `INTERNAL_SECRET`, `RESEND_API_KEY` and `ALERT_EMAIL` are all set (checked 12 Nov) |
 | First administrator | Created (the developer's, on the project email). Must be switched off or downgraded on handover day |
 | Outside uptime monitor | UptimeRobot, emailing the project email (12 Nov) |
-| Real inventory | **Imported 22 Nov**: 71 products, 173 pieces, from the owner's on-hand sheet (no photos or descriptions yet). Checked against production: first SKU `FFA-000001`, no samples |
+| Real inventory | **Re-imported 23 Dec** (71 products, 173 pieces, first SKU `FFA-000001`) after the 22 Nov import was removed from production, and checked in the admin. Still to do: descriptions, photos and provenance, which the owner adds |
 | Email Routing for `asa@` | **Not set up** (the destination must be verified by the owner on the day) |
-| POS app | Production APK built and tested on 22 Nov (sale by label scan, then undone; stock back to 173) |
+| POS app | Production APK built and tested on 22 Nov (sale by label scan, then undone). That test ran against the 22 Nov import, which was removed on 23 Dec and re-imported, so the first labels are printed on the day |
 
 ## Before handover day (developer)
 
@@ -31,12 +31,12 @@ How the gift is handed over on or before **25 December 2026** (HAND-0 to HAND-8)
 
 ### Data readiness (HAND-7)
 
-- [x] Imported the owner's real inventory on 22 Nov (71 products, 173 pieces) with Import. Still to do: descriptions, photos, provenance, and a check of the Scorpion Dome (quantity 0, so it is sold out) and the Pelvis Dome (no quantity in the sheet, so 1).
+- [x] Re-imported the owner's current inventory on 23 Dec (the 22 Nov import was removed first) and checked it (71 products, 173 pieces). Still to do, by the owner: descriptions, photos and provenance. Quantity 0 imports as sold out (Scorpion Dome), and a missing quantity imports as 1 (Pelvis Dome).
 - [x] **No sample data** on production (checked 22 Nov: no sample products).
-- [ ] Real **categories** and fields reviewed. Products have **no photos** yet and show the standard placeholder (IMG-9).
+- [x] Real **categories** and fields reviewed (23 Dec). Products have **no photos** yet and show the standard placeholder (IMG-9).
 - [ ] About, Contact and other pages hold the lorem ipsum placeholder copy. The site stays **hidden** (Coming soon), `siteLive` off.
-- [x] A **test sale to undo** (done 22 Nov): a piece was sold by label scan on the production POS app and undone, and the stock is back to 173.
-- [x] SKUs: the first real piece is `FFA-000001` (checked 22 Nov).
+- [x] A **test sale to undo** (done 22 Nov, before the 23 Dec re-import): a piece was sold by label scan on the production POS app and undone. Not repeated after the re-import, because the printer is already gift wrapped.
+- [x] SKUs: the first real piece is `FFA-000001` (checked 23 Dec, after the re-import).
 
 ### Labels and printing (after the domain is live: it is)
 
