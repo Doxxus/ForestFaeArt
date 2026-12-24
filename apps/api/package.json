@@ -18,6 +18,7 @@
     "deploy:staging": "wrangler deploy --env staging",
     "deploy:production": "wrangler deploy --env production",
     "create-user": "tsx scripts/create-user.ts",
+    "placeholder-photos": "tsx scripts/placeholder-photos.ts",
     "restore-backup": "tsx scripts/restore-backup.ts"
   },
   "dependencies": {

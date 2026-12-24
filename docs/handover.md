@@ -33,7 +33,8 @@ How the gift is handed over on or before **25 December 2026** (HAND-0 to HAND-8)
 
 - [x] Re-imported the owner's current inventory on 23 Dec (the 22 Nov import was removed first) and checked it (71 products, 173 pieces). Still to do, by the owner: descriptions, photos and provenance. Quantity 0 imports as sold out (Scorpion Dome), and a missing quantity imports as 1 (Pelvis Dome).
 - [x] **No sample data** on production (checked 22 Nov: no sample products).
-- [x] Real **categories** and fields reviewed (23 Dec). Products have **no photos** yet and show the standard placeholder (IMG-9).
+- [x] Real **categories** and fields reviewed (23 Dec). Products have **no real photos** yet.
+- [ ] **Placeholder drawings** (one-off, `apps/api/scripts/placeholder-photos.ts`): run `pnpm placeholder-photos --production --apply` from `apps/api`, then delete `apps/api/.tmp`. Each piece gets a hand-drawn picture from `samples/` so the admin and labels aren't blank. Their alt text starts "Placeholder drawing". The pieces then **leave the "Needs photos" list**, so the owner must be told to replace them (step 9).
 - [ ] About, Contact and other pages hold the lorem ipsum placeholder copy. The site stays **hidden** (Coming soon), `siteLive` off.
 - [x] A **test sale to undo** (done 22 Nov, before the 23 Dec re-import): a piece was sold by label scan on the production POS app and undone. Not repeated after the re-import, because the printer is already gift wrapped.
 - [x] SKUs: the first real piece is `FFA-000001` (checked 23 Dec, after the re-import).
@@ -70,7 +71,7 @@ The owner and the staff member are onboarded **together**, in person or on a cal
 6. [ ] **A test sale**: sell a real piece with the POS app, then **undo** it and see the piece come back.
 7. [ ] **Show the Owner Guide** (admin, Guide): products, photos, labels, selling, "if something goes wrong". Hand over the printed **staff quick-start** and **market-day checklist**.
 8. [ ] **Who holds what:** say plainly that the developer holds the domain and hosting for now, that the owner is a member with full access, and that the account is passed over on the Stage 2 date (target 31 Jan 2027), with nothing changing for the website, email or QR codes. Show Settings, "Your data and backups".
-9. [ ] **Show how to take real photos and add them**: photograph a piece, Add photos on its page, describe it, mark it Available, "Show on the website".
+9. [ ] **Show how to take real photos and add them**: photograph a piece, Add photos on its page, describe it, mark it Available, "Show on the website". Then **delete the placeholder drawing** (the new photo only becomes the main one if the drawing is deleted or she presses "Make main photo"). Placeholders don't appear in "Needs photos", so she works from the product list instead.
 10. [ ] **Show what was pre-loaded:** inventory, settings and the placeholder copy, and "Start the wizard again" to walk through the basics together.
 11. [ ] Leave the website **hidden**. The owner replaces the placeholder text, adds photos, checks "Before you publish" in Settings, and presses **Publish my website** at their own pace.
 
