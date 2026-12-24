@@ -66,15 +66,14 @@ function pick(title: string): number {
 
 type Row = { id: string; sku: string; title: string };
 mkdirSync(`${api}.tmp`, { recursive: true });
-const queryFile = `${api}.tmp/placeholder-query.sql`;
-writeFileSync(
-  queryFile,
-  "SELECT id, sku, title FROM product WHERE archived_at IS NULL AND is_sample = 0 AND NOT EXISTS (SELECT 1 FROM product_image WHERE product_image.product_id = product.id) ORDER BY sku;",
-);
-const output = run(["d1", "execute", "DB", ...where, "--json", "--file", queryFile]);
+const query =
+  "SELECT id, sku, title FROM product WHERE archived_at IS NULL AND is_sample = 0 AND NOT EXISTS (SELECT 1 FROM product_image WHERE product_image.product_id = product.id) ORDER BY sku;";
+// --command returns rows on remote databases; --file only returns a summary there.
+const output = run(["d1", "execute", "DB", ...where, "--json", "--command", query]);
 // Remote runs print progress lines before the JSON.
-const parsed = JSON.parse(output.slice(output.search(/^\[/m))) as { results: Row[] }[];
-const rows = parsed.flatMap((p) => p.results);
+const parsed = JSON.parse(output.slice(output.search(/^\[/m))) as { results?: Row[] }[];
+const rows = parsed.flatMap((p) => p.results ?? []);
+if (rows.some((r) => !r.id || !r.title)) throw new Error(`Unexpected answer from the database:\n${output}`);
 if (!rows.length) {
   console.log("Every piece already has a photo. Nothing to do.");
   process.exit(0);
