@@ -73,6 +73,12 @@ describe("creating and editing events", () => {
     expect(e).toMatchObject({ title: "Winter Market", status: "DRAFT", timezone: "America/Toronto", archived: false, pieces: [] });
   });
 
+  it("opens an event with a long name by its slug", async () => {
+    const e = await newEvent("The Annual Stratford Handmade Holiday Craft and Artisan Gathering 2027");
+    expect(e.slug.length).toBeGreaterThan(40);
+    expect((await admin.events.get({ idOrSlug: e.slug })).id).toBe(e.id);
+  });
+
   it("validates dates, time zone, website and hours", async () => {
     const bad = (extra: Record<string, unknown>) => rejection(newEvent("Bad", extra));
     expect((await bad({ startsAt: Date.now() + DAY, endsAt: Date.now() })).message).toMatch(/before it starts/);

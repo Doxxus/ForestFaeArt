@@ -69,7 +69,8 @@ export const eventsRouter = router({
     .input(z.object({ when: z.enum(["upcoming", "past", "all"]).default("all"), includeArchived: z.boolean().default(false) }).default({ when: "all", includeArchived: false }))
     .query(({ ctx, input }) => listEvents(ctx.db, input)),
 
-  get: staffProcedure.input(z.object({ idOrSlug: id })).query(async ({ ctx, input }) => {
+  // A slug can be up to 80 characters (see slugify), so this is wider than an id.
+  get: staffProcedure.input(z.object({ idOrSlug: z.string().min(1).max(100) })).query(async ({ ctx, input }) => {
     const event = await getEvent(ctx.db, input.idOrSlug);
     if (!event) throw new TRPCError({ code: "NOT_FOUND", message: "That event doesn't exist." });
     return { ...event, mapUrl: mapUrl(event.address, event.venue), pieces: await listEventProducts(ctx.db, event.id) };
